@@ -1,24 +1,21 @@
 # f-core-msg-release
 
-Ubuntu 22.04 · ROS 2 Humble packages for the shared COCELO F Core interfaces.
+Shared Core interface package for Ubuntu 22.04 and ROS 2 Humble (AMD64).
 
-| Architecture | Release branch |
-| --- | --- |
-| ARM64 (Jetson) | [f-core-msg_0.2.0-1_arm64](https://github.com/cocelo-ai/f-core-msg-release/tree/f-core-msg_0.2.0-1_arm64) |
-| AMD64 | [f-core-msg_0.2.0-1_amd64](https://github.com/cocelo-ai/f-core-msg-release/tree/f-core-msg_0.2.0-1_amd64) |
+## Download
+
+```bash
+git clone -b "f-core-msg_0.2.0-1_amd64" --single-branch https://github.com/cocelo-ai/f-core-msg-release.git
+```
 
 ## Install
 
-Set up the ROS 2 Humble APT repository, then check out the release branch for your architecture.
+Install the package after configuring the ROS 2 Humble APT repository.
 
-```sh
-arch=$(dpkg --print-architecture)
-git clone --single-branch --branch "f-core-msg_0.2.0-1_${arch}" https://github.com/cocelo-ai/f-core-msg-release.git
+```bash
 cd f-core-msg-release
 sha256sum -c SHA256SUMS
-sudo apt install "./f-core-msg_0.2.0-1_${arch}.deb"
+sudo apt install "./f-core-msg_0.2.0-1_amd64.deb"
 ```
 
-The package provides the existing `core` ROS 2 types and the `core_dds` raw DDS types.
-
-Source revision for this build: [15438eb](https://github.com/cocelo-ai/f-core-msg/commit/15438eb3642f5b642cfcbadcaa21f406697d81d3).
+Built from [f-core-msg `15438eb`](https://github.com/cocelo-ai/f-core-msg/commit/15438eb3642f5b642cfcbadcaa21f406697d81d3).
