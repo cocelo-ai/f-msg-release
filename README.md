@@ -1,22 +1,12 @@
 # f-msg-release
 
-Shared Core interface packages for Ubuntu 22.04 and ROS 2 Humble (ARM64 and AMD64).
-
-`f-core-msg 0.2.0-2` provides the native DDS `vector_obs` topic type `core_dds::VectorObs` and the matching ROS 2 interfaces.
-
-## Download
+`f-core-msg 0.2.0-2` for Ubuntu 22.04 and ROS 2 Humble (arm64). It includes the `vector_obs` DDS interface and matching ROS 2 messages.
 
 ```bash
-version=0.2.0-2
-arch=$(case "$(uname -m)" in aarch64) echo arm64 ;; x86_64) echo amd64 ;; *) echo 'Unsupported architecture.' >&2; exit 1 ;; esac)
-git clone --branch "f-core-msg_${version}_${arch}" --single-branch https://github.com/cocelo-ai/f-msg-release.git
+git clone --branch f-core-msg_0.2.0-2_arm64 --single-branch https://github.com/cocelo-ai/f-msg-release.git
+cd f-msg-release
+sha256sum --check SHA256SUMS
+sudo apt install ./f-core-msg_0.2.0-2_arm64.deb
 ```
 
-## Install
-
-After configuring the ROS 2 Humble APT repository, run the install command in the same shell.
-
-```bash
-(cd f-msg-release && sha256sum --check SHA256SUMS)
-sudo apt install "./f-msg-release/f-core-msg_${version}_${arch}.deb"
-```
+Configure the ROS 2 Humble APT repository before installing. [f-msg source at 64f9742](https://github.com/cocelo-ai/f-msg/commit/64f9742c75b5eef0110af079367b406844609d16)
